@@ -1,0 +1,33 @@
+name: Verificación
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validar_documentacion.py
+      - run: python3 scripts/validar_ra.py
+      - name: Comprobar dispersión con un valor extremo
+        run: |
+          python3 - <<'PY'
+          import tempfile
+          from pathlib import Path
+          from scripts.analizar_mediciones import analizar
+
+          with tempfile.TemporaryDirectory() as carpeta:
+              ruta = Path(carpeta) / 'datos.csv'
+              for extremo in (80, 800):
+                  ruta.write_text(f'prueba;tamano_mib;duracion_ms;contexto\na;1;10;lab\nb;1;12;lab\nc;1;{extremo};lab\n')
+                  datos = analizar(ruta)
+                  assert datos['minimo_ms'] == '10'
+                  assert datos['maximo_ms'] == str(extremo)
+                  assert datos['mediana_desviaciones_absolutas_ms'] == '2'
+          PY
