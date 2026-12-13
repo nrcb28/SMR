@@ -44,14 +44,18 @@ def analizar(ruta: Path) -> dict:
     if not tiempos:
         raise ValueError('El archivo no contiene mediciones')
     ordenados = sorted(tiempos)
+    centro = median(ordenados)
     rango = int((Decimal('0.95') * len(tiempos)).to_integral_value(rounding=ROUND_CEILING))
     tiempo_total = sum(tiempos, Decimal(0))
     volumen_total = sum(tamanos, Decimal(0))
     tasas = [tamano * 1000 / tiempo for tamano, tiempo in zip(tamanos, tiempos)]
     return {
         'muestras': len(tiempos),
+        'minimo_ms': str(ordenados[0]),
+        'maximo_ms': str(ordenados[-1]),
+        'mediana_desviaciones_absolutas_ms': str(median(abs(t - centro) for t in tiempos)),
         'media_ms': str(tiempo_total / len(tiempos)),
-        'mediana_ms': str(median(tiempos)),
+        'mediana_ms': str(centro),
         'p95_rango_mas_proximo_ms': str(ordenados[rango - 1]),
         'rango_p95_contando_desde_uno': rango,
         'volumen_total_mib': str(volumen_total),
