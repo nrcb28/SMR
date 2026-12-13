@@ -87,3 +87,7 @@ python3 scripts/generar_mapa_ra.py --check
 El validador comprueba estructura, archivos, enlaces locales y bloques de código; requiere Python 3.9 o posterior y utiliza únicamente su biblioteca estándar. No instala servicios ni cambia la configuración de tu equipo. Las comprobaciones de documentación no sustituyen las pruebas funcionales de las prácticas.
 
 Para proponer una corrección, identifica asignatura, archivo, versión del sistema, comportamiento esperado y evidencia obtenida. Sigue [CONTRIBUTING.md](CONTRIBUTING.md). Nunca publiques contraseñas, claves privadas, datos de clientes ni capturas sin revisar.
+
+## Práctica de dispersión
+
+En un CSV con cabecera `prueba;tamano_mib;duracion_ms;contexto`, crea tres filas con identificadores distintos, 1 MiB, el mismo contexto y tiempos de 10, 12 y 80 ms. Ejecuta `python scripts/analizar_mediciones.py datos.csv`. La mediana es 12 ms y la mediana de las desviaciones absolutas es 2 ms. Sustituye 80 por 800 y explica por qué la media cambia y ambas medianas se mantienen.
